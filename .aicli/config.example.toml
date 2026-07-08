@@ -1,0 +1,59 @@
+[provider]
+default = "openai"   # openai | anthropic | ollama | openrouter | gemini
+
+# Per-provider settings
+# API keys are read from environment variables by default:
+#   OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY
+# You can also set them here (not recommended for shared configs).
+
+[providers.openai]
+model       = "gpt-4o"
+max_tokens  = 4096
+temperature = 0.2
+
+[providers.anthropic]
+model       = "claude-sonnet-4-5"
+max_tokens  = 4096
+temperature = 0.2
+
+[providers.ollama]
+base_url    = "http://localhost:11434"
+model       = "llama3.2"
+max_tokens  = 4096
+temperature = 0.2
+
+[providers.openrouter]
+base_url    = "https://openrouter.ai/api/v1"
+model       = "anthropic/claude-sonnet-4-5"
+
+[providers.gemini]
+model       = "gemini-2.5-flash"
+
+[ui]
+theme        = "auto"     # dark | light | auto
+show_cost    = true
+show_tokens  = true
+compact_mode = false
+
+[agent]
+auto_approve      = false
+max_iterations    = 50
+max_cost_usd      = 5.0
+confirm_dangerous = true
+
+[editing]
+diff_preview  = true
+auto_commit   = false
+backup_on_edit = true
+max_file_bytes = 1048576   # 1 MB
+
+[memory]
+project_memory = "AICLI.md"
+
+[security]
+scan_secrets = true
+# audit_log  = "~/.config/aicli/audit.log"
+# blocked_commands = ["rm -rf /", "git push --force"]
+
+[telemetry]
+enabled = false

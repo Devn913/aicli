@@ -1,0 +1,27 @@
+# Binary
+aicli
+dist/
+
+# Config with secrets
+*.local.toml
+.env
+
+# Build artifacts
+*.test
+*.out
+coverage.html
+coverage.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Session data
+.aicli/checkpoints/
+.aicli/index/
+.aicli/sessions/
