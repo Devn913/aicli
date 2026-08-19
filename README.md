@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Devn913/aicli/actions/workflows/ci.yml/badge.svg)](https://github.com/Devn913/aicli/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Devn913/aicli)](LICENSE)
-[![Go Version](https://img.shields.io/badge/go-1.21+-blue)](go.mod)
+[![Go Version](https://img.shields.io/badge/go-1.26+-blue)](go.mod)
 [![Release](https://img.shields.io/github/v/release/Devn913/aicli)](https://github.com/Devn913/aicli/releases)
 
 ```
@@ -32,6 +32,25 @@
 
 ## Installation
 
+### Starter setup
+```bash
+# 1. Clone the repo
+git clone https://github.com/Devn913/aicli.git
+cd aicli
+
+# 2. Install Go
+brew install go
+
+# 3. Install aicli
+go install ./cmd/aicli
+
+# 4. Add Go binaries to PATH
+export PATH="$PATH:$(go env GOPATH)/bin"
+
+# 5. Create a starter config
+aicli init --provider openrouter
+```
+
 ### Homebrew (macOS / Linux)
 ```bash
 brew install Devn913/tap/aicli
@@ -49,7 +68,7 @@ Grab the latest binary from [Releases](https://github.com/Devn913/aicli/releases
 ```bash
 git clone https://github.com/Devn913/aicli.git
 cd aicli
-make install
+go install ./cmd/aicli
 ```
 
 ---
@@ -58,10 +77,10 @@ make install
 
 ```bash
 # 1. Initialize config
-aicli init
+aicli init --provider openrouter
 
 # 2. Set your API key (or use Ollama for local models)
-export OPENAI_API_KEY=sk-...
+export OPENROUTER_API_KEY=sk-...
 
 # 3. Start the interactive TUI
 aicli
@@ -69,8 +88,8 @@ aicli
 # 4. Or ask a single question
 aicli ask "what does the middleware do?"
 
-# 5. Run an autonomous agent task
-aicli agent "write unit tests for the user service"
+# 5. Run an autonomous agent task inside the TUI
+#    then use /agent <task>
 ```
 
 ### Using local models (no API key needed)
@@ -80,7 +99,7 @@ aicli agent "write unit tests for the user service"
 ollama pull llama3.2
 
 # Use it with aicli
-aicli -p ollama
+aicli --provider ollama
 ```
 
 ---
@@ -111,7 +130,7 @@ Config is loaded in this order (highest precedence last):
 # .aicli/config.toml
 
 [provider]
-default = "openai"   # or "ollama" for local
+default = "openrouter"   # or "ollama" for local
 
 [providers.openai]
 model = "gpt-4o"
@@ -124,6 +143,13 @@ model = "claude-sonnet-4-5"
 [providers.ollama]
 base_url = "http://localhost:11434"
 model    = "llama3.2"
+
+[providers.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+model    = "anthropic/claude-sonnet-4-5"
+
+[providers.gemini]
+model    = "gemini-2.5-flash"
 
 [agent]
 confirm_dangerous = true   # ask before writing files / running commands
@@ -150,15 +176,16 @@ diff_preview = true        # show diff before applying
 
 ```
 aicli                    Interactive TUI chat (default)
+aicli init               Create a starter config
 aicli ask <question>     Single question, non-interactive
-aicli agent <task>       Autonomous agent task
-aicli init               Create default .aicli/config.toml
 aicli providers          List configured providers
 aicli version            Print version
 
 Flags:
-  -p, --provider   Override provider (openai|anthropic|ollama|...)
-  -m, --model      Override model name
+  --provider   Override provider (openai|anthropic|ollama|openrouter|gemini)
+  --model      Override model name
+  --help       Show help
+  --version    Print version
 ```
 
 ## Slash Commands (inside TUI)
@@ -184,8 +211,9 @@ Agent mode runs a plan→execute→reflect loop. The agent can read/write files,
 
 ```bash
 # From CLI
-aicli agent "refactor the database layer to use connection pooling"
-aicli agent "add OpenAPI documentation to all API endpoints" --auto-approve
+aicli
+# then use:
+/agent refactor the database layer to use connection pooling
 
 # From TUI (type in the chat box)
 /agent write tests for all untested functions in src/services/
@@ -198,7 +226,7 @@ By default, the agent asks for confirmation before writing files or running shel
 ## Safety
 
 - **Checkpoints**: before any file edit, a checkpoint is saved in `.aicli/checkpoints/`. Use `/undo` to revert.
-- **Confirmation**: destructive tool calls (write, run_command) require Y/n in interactive mode.
+- **Confirmation**: review write and run_command actions carefully before approving them in agent mode.
 - **No secrets in config**: API keys go in env vars or system keychain — never in `.aicli/config.toml`.
 - **Secret scanning**: aicli warns before sending file content containing detected credentials to an LLM.
 

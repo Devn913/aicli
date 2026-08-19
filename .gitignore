@@ -1,5 +1,5 @@
 # Binary
-aicli
+/aicli
 dist/
 
 # Config with secrets
@@ -25,3 +25,4 @@ Thumbs.db
 .aicli/checkpoints/
 .aicli/index/
 .aicli/sessions/
+.aicli/config.toml

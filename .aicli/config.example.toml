@@ -1,5 +1,5 @@
 [provider]
-default = "openai"   # openai | anthropic | ollama | openrouter | gemini
+default = "openrouter"   # openai | anthropic | ollama | openrouter | gemini
 
 # Per-provider settings
 # API keys are read from environment variables by default:

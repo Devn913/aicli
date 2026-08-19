@@ -6,7 +6,7 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ### Prerequisites
 
-- Go 1.21+
+- Go 1.26+
 - Git
 
 ### Clone and build
@@ -23,13 +23,16 @@ make lint         # runs go vet + staticcheck
 
 ```bash
 # Initialize config
-./dist/aicli init
+aicli init --provider openrouter
 
 # Set your API key
-export OPENAI_API_KEY=sk-...
+export OPENROUTER_API_KEY=sk-...
+
+# Make sure Go-installed binaries are on PATH
+export PATH="$PATH:$(go env GOPATH)/bin"
 
 # Start the TUI
-./dist/aicli
+aicli
 ```
 
 ## Project Structure

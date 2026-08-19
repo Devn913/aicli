@@ -25,6 +25,6 @@ You will receive a response within 48 hours. We aim to release a fix within 7 da
 aicli runs shell commands and reads/writes files on your behalf. Please review:
 
 - **API keys** are never written to config files committed to git. Use env vars or system keychain.
-- **Shell execution** (`run_command` tool) requires agent mode and can be restricted with `allowed_commands` / `blocked_commands` in config.
+- **Shell execution** (`run_command` tool) is available through agent mode; review commands carefully before approving them.
 - **File edits** are checkpointed before applying — use `/undo` to revert any unwanted change.
 - **Secret scanning** is enabled by default — aicli warns before sending files with detected credentials to an LLM.

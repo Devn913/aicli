@@ -105,6 +105,20 @@ func Defaults() *Config {
 				Temperature: 0.2,
 				Timeout:     300,
 			},
+			"openrouter": {
+				BaseURL:     "https://openrouter.ai/api/v1",
+				Model:       "anthropic/claude-sonnet-4-5",
+				MaxTokens:   4096,
+				Temperature: 0.2,
+				Timeout:     120,
+			},
+			"gemini": {
+				BaseURL:     "https://generativelanguage.googleapis.com/v1beta/openai",
+				Model:       "gemini-2.5-flash",
+				MaxTokens:   4096,
+				Temperature: 0.2,
+				Timeout:     120,
+			},
 		},
 		UI: UIConfig{
 			Theme:      "auto",
